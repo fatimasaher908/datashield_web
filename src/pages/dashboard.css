@@ -1,0 +1,261 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.dashboard {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #210043, #3c0a6d);
+}
+.active{
+    color:#29d8ff;
+}
+
+
+.revoked{
+    color:#ff4f6d;
+}
+/* ================= NAVBAR ================= */
+
+.navbar {
+  height: 90px;
+  padding: 0 30px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    flex:1;
+}
+
+.dashboard-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.logo-text{
+    display:flex;
+    flex-direction:column;
+    white-space:nowrap;
+}
+.logo-text{
+    min-width:340px;
+}
+
+.logo-text h2 {
+  margin: 0;
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.logo-text p{
+    margin-top:4px;
+    color:#d1c8e8;
+    font-size:11px;
+    white-space:nowrap;
+}
+
+/* Right side icons */
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-icon {
+  color: #00d9ff;
+  font-size: 20px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.nav-icon:hover {
+  color: white;
+}
+
+.divider {
+  width: 1px;
+  height: 26px;
+  background: rgba(255,255,255,.25);
+}
+
+/* ================= CONTENT ================= */
+
+.container{
+    width:100%;
+
+    max-width:1400px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:25px;
+
+    padding:40px;
+}
+/* ================= CARDS ================= */
+
+.card {
+  height: 180px;
+  padding: 25px;
+  border-radius: 20px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+
+  position: relative;
+
+  transition: .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+.icon-box {
+  width: 55px;
+  height: 55px;
+
+  border-radius: 15px;
+
+  background: rgba(255,255,255,.08);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 24px;
+  margin-bottom: 25px;
+}
+
+.card h2 {
+  margin: 0;
+  color: white;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.card h3 {
+  margin: 10px 0;
+  color: white;
+  font-size: 40px;
+}
+
+.card p {
+  color: #c8b8e8;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ================= CARD COLORS ================= */
+
+.blue {
+  background: #283285;
+  border: 2px solid #00d8ff;
+}
+
+.pink {
+  background: #5c156e;
+  border: 2px solid #ff4fd7;
+}
+
+.red {
+  background: #39005d;
+  border: 2px solid #ff4d8d;
+}
+
+.cyan {
+  background: #2c3489;
+  border: 2px solid #00d8ff;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+  .container {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .navbar {
+    padding: 0 20px;
+  }
+
+  .logo-text h2 {
+    font-size: 17px;
+  }
+
+  .logo-text p {
+    font-size: 10px;
+  }
+  .dashboard-footer {
+  margin-top: 40px;
+  padding: 20px;
+
+  text-align: center;
+
+  color: rgba(255,255,255,.65);
+
+  font-size: 14px;
+}
+
+}/* ============================================================
+   DEVICE LOST CARD
+============================================================ */
+
+.card.red {
+    border: 1px solid #7f3030;
+    background: #241417;
+    cursor: pointer;
+}
+
+.card.red:hover {
+    background: #2d181c;
+    border-color: #b83b3b;
+}
+
+
+/* ============================================================
+   RESTORE DEVICE CARD
+============================================================ */
+
+.card.green {
+    border: 1px solid #286044;
+    background: #14231b;
+    cursor: pointer;
+}
+
+.card.green:hover {
+    background: #182d22;
+    border-color: #3b9867;
+}
+
+
+/* ============================================================
+   ICON
+============================================================ */
+
+.card.red .icon-box {
+    color: #ff5c5c;
+}
+
+.card.green .icon-box {
+    color: #55d98a;
+}

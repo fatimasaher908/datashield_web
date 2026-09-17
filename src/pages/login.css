@@ -1,0 +1,369 @@
+
+/* ===========================
+   LOGIN PAGE
+=========================== */
+
+html,
+body,
+#root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.login-page {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+        180deg,
+        #210043,
+        #3c0a6d
+    );
+    overflow: hidden;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+
+/* ===========================
+   MAIN CONTAINER
+=========================== */
+
+.login-container {
+    width: 100%;
+    max-width: 1450px;
+    height: 90vh;
+    display: flex;
+    overflow: hidden;
+    border-radius: 25px;
+
+    /* Keep your original colors */
+    background: rgba(255, 255, 255, .04);
+
+    /* Removed border that can appear as a white line */
+    border: none;
+
+    backdrop-filter: blur(12px);
+}
+
+
+/* ===========================
+   LEFT PANEL
+=========================== */
+
+.left-panel {
+    width: 48%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px;
+
+    /* Prevent unwanted line/background showing */
+    border: none;
+    outline: none;
+}
+
+.big-logo {
+    width: 170px;
+    height: auto;
+    margin-bottom: 35px;
+    display: block;
+}
+
+.left-panel h1 {
+    margin: 0;
+    color: white;
+    font-size: 72px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.system-line {
+    margin-top: 12px;
+    color: #c8b8e8;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+
+/* ===========================
+   RIGHT PANEL
+=========================== */
+
+.right-panel {
+    width: 52%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+
+    /* Prevent the unwanted white/translucent area */
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+
+/* ===========================
+   LOGIN HEADER
+=========================== */
+
+.login-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 45px;
+
+    border: none;
+    outline: none;
+}
+
+.user-icon {
+    font-size: 72px;
+    color: #8f59ff;
+}
+
+.login-header h2 {
+    margin: 0;
+    color: white;
+    font-size: 48px;
+    font-weight: 700;
+}
+
+.login-header span {
+    display: block;
+    margin-top: 8px;
+    color: #c8b8e8;
+    font-size: 19px;
+}
+
+
+/* ===========================
+   FORM LABELS
+=========================== */
+
+label {
+    display: block;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+
+/* ===========================
+   INPUT BOXES
+=========================== */
+
+.input-box {
+    width: 100%;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 0 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .08);
+    transition: .3s;
+
+    /* Prevent browser/default line effects */
+    outline: none;
+    box-shadow: none;
+}
+
+.input-box:hover {
+    border-color: #29d8ff;
+}
+
+.input-box:focus-within {
+    border-color: #29d8ff;
+    box-shadow: 0 0 15px rgba(41, 216, 255, .25);
+}
+
+.input-icon {
+    color: #9fa3c8;
+    font-size: 18px;
+}
+
+.input-box input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: 16px;
+    box-shadow: none;
+    min-width: 0;
+}
+
+.input-box input:focus {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+
+/* ===========================
+   REMOVE PLACEHOLDER
+=========================== */
+
+/* Placeholder is intentionally hidden */
+.input-box input::placeholder {
+    color: transparent;
+    opacity: 0;
+}
+
+
+/* ===========================
+   EYE ICON
+=========================== */
+
+.eye-icon {
+    color: #9fa3c8;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+
+/* ===========================
+   FORGOT PASSWORD
+=========================== */
+
+.forgot-password {
+    margin-top: 16px;
+    text-align: right;
+    color: #29d8ff;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+
+/* ===========================
+   LOGIN BUTTON
+=========================== */
+
+.login-btn {
+    width: 100%;
+    height: 58px;
+    margin-top: 35px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    background: linear-gradient(
+        90deg,
+        #29d8ff,
+        #ff4fb8
+    );
+    transition: .3s;
+
+    outline: none;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .35);
+}
+
+
+/* ===========================
+   SIGNUP
+=========================== */
+
+.signup-text {
+    margin-top: 28px;
+    text-align: center;
+    color: #d2cbdf;
+    font-size: 15px;
+}
+
+.signup-text a {
+    color: #29d8ff;
+    text-decoration: none;
+    margin-left: 6px;
+    font-weight: 600;
+}
+
+.signup-text a:hover {
+    text-decoration: underline;
+}
+
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 1100px) {
+
+    .login-container {
+        flex-direction: column;
+        height: auto;
+        overflow: auto;
+    }
+
+    .left-panel,
+    .right-panel {
+        width: 100%;
+    }
+
+    .left-panel {
+        padding: 50px 30px;
+    }
+
+    .right-panel {
+        padding: 40px 30px;
+    }
+
+    .left-panel h1 {
+        font-size: 48px;
+    }
+
+    .system-line {
+        font-size: 18px;
+    }
+
+    .login-header h2 {
+        font-size: 36px;
+    }
+
+    .user-icon {
+        font-size: 56px;
+    }
+}
+/* ===========================
+   CHROME AUTOFILL FIX
+=========================== */
+
+.input-box input:-webkit-autofill,
+.input-box input:-webkit-autofill:hover,
+.input-box input:-webkit-autofill:focus,
+.input-box input:-webkit-autofill:active {
+
+    -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, .08) inset !important;
+
+    -webkit-text-fill-color: white !important;
+
+    caret-color: white !important;
+
+    background-color: transparent !important;
+
+    transition: background-color 9999s ease-in-out 0s;
+}

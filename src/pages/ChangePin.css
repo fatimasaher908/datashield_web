@@ -1,0 +1,148 @@
+body{
+    margin:0;
+    font-family:"Segoe UI",sans-serif;
+}
+
+.change-page{
+    min-height:100vh;
+    background:linear-gradient(180deg,#210043,#3c0a6d);
+}
+
+/* Navbar */
+
+.navbar{
+    height:80px;
+    padding:0 30px;
+
+    display:flex;
+    align-items:center;
+
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.left-nav{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.back{
+    color:#00d8ff;
+    font-size:24px;
+    cursor:pointer;
+}
+
+.dashboard-logo{
+    width:55px;
+    height:55px;
+    object-fit:contain;
+}
+
+.left-nav h2{
+    margin:0;
+    color:white;
+    font-size:20px;
+}
+
+.left-nav p{
+    margin-top:4px;
+    color:#d0c5e5;
+    font-size:11px;
+}
+
+/* Form */
+
+.pin-container{
+
+    width:420px;
+
+    margin:70px auto;
+
+    background:rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:22px;
+
+    padding:40px;
+}
+
+.pin-container h1{
+    color:white;
+    margin-bottom:8px;
+}
+
+.pin-container span{
+    color:#c6bdd9;
+    display:block;
+    margin-bottom:30px;
+}
+
+.pin-container form{
+    display:flex;
+    flex-direction:column;
+}
+
+.pin-container label{
+    color:white;
+    margin-top:18px;
+    margin-bottom:8px;
+}
+
+.pin-container input{
+
+    height:48px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:12px;
+
+    padding:0 15px;
+
+    font-size:15px;
+
+    background:rgba(255,255,255,.08);
+
+    color:white;
+}
+
+.save-btn{
+
+    margin-top:35px;
+
+    height:50px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:linear-gradient(
+        90deg,
+        #28d7ff,
+        #ff4fb8
+    );
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+
+    transition:.3s;
+}
+
+.save-btn:hover{
+
+    transform:translateY(-2px);
+
+    opacity:.95;
+}
