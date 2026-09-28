@@ -1,11 +1,8 @@
-
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
     FaArrowLeft,
-    FaBell,
-    FaUser,
     FaFolder,
     FaImage,
     FaFileAlt,
@@ -16,6 +13,11 @@ import {
 import logo from "../assets/logo.png";
 import "./DecryptedFiles.css";
 
+import {
+    getDEK,
+    downloadAndDecryptFile
+} from "../services/decryptionService";
+
 
 const API_URL = "https://localhost:8383";
 
@@ -23,135 +25,393 @@ const API_URL = "https://localhost:8383";
 const DecryptedFiles = () => {
 
     const navigate = useNavigate();
+    const loadStarted = useRef(false);
 
     // ============================================================
-    // MODIFIED 1: Added state for files received from Node.js
+    // STATE
     // ============================================================
-    // Before:
-    // The files were hardcoded directly in the JSX.
-    //
-    // Now:
-    // We keep the files received from the backend in "files".
-    const [files, setFiles] = useState([]);
 
-    // MODIFIED: Added loading state
-    const [loading, setLoading] = useState(true);
+    const [files, setFiles] =
+        useState([]);
 
-    // MODIFIED: Added error state
-    const [error, setError] = useState("");
+    const [loading, setLoading] =
+        useState(true);
+
+    const [error, setError] =
+        useState("");
+
+
+    // DEK stays only in browser memory
+    const [dek, setDek] =
+        useState(null);
+
+const cleanFileName = (fileName) => {
+    if (typeof fileName !== "string") {
+        return fileName;
+    }
+
+    // Only remove "_" when it comes immediately after a file extension
+    if (/^(.+)\.([^.]+)_$/.test(fileName)) {
+        return fileName.slice(0, -1);
+    }
+
+    return fileName;
+};
+
+    // ============================================================
+    // LOAD FILES + UNWRAP DEK
+    // ============================================================
+useEffect(() => {
+
+    if (loadStarted.current) {
+        return;
+    }
+
+    loadStarted.current = true;
+
+    const loadFiles = async () => {
+
+        try {
+
+            setLoading(true);
+            setError("");
+
+            // ------------------------------------------------
+            // Ask user for PIN ONCE
+            // ------------------------------------------------
+
+            const pin = window.prompt(
+                "Enter your DataShield PIN to decrypt your files:"
+            );
+
+            if (!pin) {
+                throw new Error(
+                    "PIN is required to decrypt files."
+                );
+            }
+
+            // ------------------------------------------------
+            // Get authenticated user ID
+            // ------------------------------------------------
+
+            const response = await fetch(
+                `${API_URL}/files`,
+                {
+                    method: "GET",
+                    credentials: "include"
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error(
+                    "Could not get files from server."
+                );
+            }
+
+            const data = await response.json();
+
+           console.log("========================================");
+console.log("FILES API DEBUG");
+console.log("Full API response:", data);
+console.log("Files array:", data.files);
+
+if (data.files) {
+    data.files.forEach((file, index) => {
+        console.log(`--- FILE ${index} ---`);
+        console.log("ID:", file.id);
+        console.log("RAW NAME:", file.name);
+        console.log("NAME JSON:", JSON.stringify(file.name));
+        console.log("NAME LENGTH:", file.name?.length);
+        console.log("TYPE:", file.type);
+        console.log("LAST CHARACTER:", file.name?.slice(-1));
+        console.log(
+            "LAST CHARACTER CODE:",
+            file.name?.charCodeAt(file.name.length - 1)
+        );
+    });
+}
+
+console.log("========================================");
+
+            if (!data.user_id) {
+                throw new Error(
+                    "Server did not return user ID."
+                );
+            }
+
+            // ------------------------------------------------
+            // Get DEK
+            // ------------------------------------------------
+
+            const userDEK = await getDEK({
+                userId: data.user_id,
+                pin: pin,
+                apiUrl: API_URL
+            });
+
+            // Keep DEK in browser memory
+            setDek(userDEK);
+
+            // ------------------------------------------------
+            // Store files
+            // ------------------------------------------------
+const filesFromServer = data.files || [];
+
+console.log("BEFORE setFiles:");
+filesFromServer.forEach((file, index) => {
+    console.log(
+        `FILE ${index}:`,
+        JSON.stringify(file.name)
+    );
+});
+
+setFiles(filesFromServer);
+            
+
+        } catch (err) {
+
+            console.error(
+                "Decrypted files error:",
+                err
+            );
+
+            setError(
+                err.message ||
+                "Unable to load files."
+            );
+
+        } finally {
+
+            setLoading(false);
+
+        }
+    };
+
+    loadFiles();
+
+}, []);
 
 
     // ============================================================
-    // MODIFIED 2: Request files from Node.js when page opens
+    // VIEW
     // ============================================================
-    useEffect(() => {
 
-        const getFiles = async () => {
+    const handleView =
+        async (file) => {
 
             try {
 
-                setLoading(true);
-                setError("");
+                if (!dek) {
 
-                const response = await fetch(`${API_URL}/files`, {
-                    method: "GET",
+                    alert(
+                        "Encryption key is not available."
+                    );
 
-                    // IMPORTANT:
-                    // Your web login uses a JWT cookie.
-                    // This tells the browser to send that cookie
-                    // with the request.
-                    credentials: "include"
-                });
-
-
-                if (!response.ok) {
-                    throw new Error("Could not get files from server");
+                    return;
                 }
 
 
-                const data = await response.json();
+                // ------------------------------------------------
+                // Download encrypted file
+                // ------------------------------------------------
+
+                const decryptedBytes =
+                    await downloadAndDecryptFile({
+                        fileId: file.id,
+                        apiUrl: API_URL,
+                        dek: dek
+                    });
 
 
-                // MODIFIED:
-                // Store the files returned by Node.js.
-                setFiles(data.files || []);
+                // ------------------------------------------------
+                // Create Blob
+                // ------------------------------------------------
+
+                const blob =
+                    new Blob(
+                        [decryptedBytes],
+                        {
+                            type:
+                                file.type ||
+                                "application/octet-stream"
+                        }
+                    );
+
+
+                const objectURL =
+                    URL.createObjectURL(
+                        blob
+                    );
+
+
+                // ------------------------------------------------
+                // Open decrypted file
+                // ------------------------------------------------
+
+                window.open(
+                    objectURL,
+                    "_blank"
+                );
+
+
+                // Give browser time to open it
+                setTimeout(
+                    () => {
+                        URL.revokeObjectURL(
+                            objectURL
+                        );
+                    },
+                    60000
+                );
 
             } catch (err) {
 
-                console.error("Error getting files:", err);
+                console.error(
+                    "Decryption error:",
+                    err
+                );
 
-                setError("Unable to load files from server.");
-
-            } finally {
-
-                setLoading(false);
+                alert(
+                    `Could not decrypt ${file.name}.\n\n${err.message}`
+                );
             }
         };
 
 
-        getFiles();
+    // ============================================================
+    // DOWNLOAD DECRYPTED FILE
+    // ============================================================
 
-    }, []);
+    const handleDownload =
+        async (file) => {
+
+            try {
+
+                if (!dek) {
+
+                    alert(
+                        "Encryption key is not available."
+                    );
+
+                    return;
+                }
+console.log("========================================");
+console.log("DOWNLOAD DEBUG");
+console.log("File object:", file);
+console.log("File name:", file.name);
+console.log("File name JSON:", JSON.stringify(file.name));
+console.log("File name length:", file.name?.length);
+console.log("File type:", file.type);
+console.log("========================================");
+
+                const decryptedBytes =
+                    await downloadAndDecryptFile({
+                        fileId: file.id,
+                        apiUrl: API_URL,
+                        dek: dek
+                    });
+
+
+                const blob =
+                    new Blob(
+                        [decryptedBytes],
+                        {
+                            type:
+                                file.type ||
+                                "application/octet-stream"
+                        }
+                    );
+
+
+                const objectURL =
+                    URL.createObjectURL(
+                        blob
+                    );
+
+
+                const link =
+                    document.createElement(
+                        "a"
+                    );
+
+                link.href =
+                    objectURL;
+
+                link.download =
+                    file.name;
+  
+
+link.download = file.name;
+
+console.log("link.download AFTER:", link.download);
+           
+                document.body.appendChild(
+                    link
+                );
+
+                link.click();
+
+                document.body.removeChild(
+                    link
+                );
+
+
+                setTimeout(
+                    () => {
+                        URL.revokeObjectURL(
+                            objectURL
+                        );
+                    },
+                    1000
+                );
+
+            } catch (err) {
+
+                console.error(
+                    "Download/decryption error:",
+                    err
+                );
+
+                alert(
+                    `Could not decrypt ${file.name}.\n\n${err.message}`
+                );
+            }
+        };
 
 
     // ============================================================
-    // MODIFIED 3: Open/view a file
+    // STATISTICS
     // ============================================================
-    const handleView = (file) => {
 
-        // The backend endpoint for a particular file is:
-        //
-        // GET /files/photo1
-        // GET /files/photo2
-        // GET /files/video1
+    const totalFiles =
+        files.length;
 
-        const fileURL = `${API_URL}/files/${file.id}`;
+    const imageFiles =
+        files.filter(
+            (file) =>
+                file.type &&
+                file.type.startsWith(
+                    "image/"
+                )
+        ).length;
 
-        window.open(fileURL, "_blank");
-    };
-
-
-    // ============================================================
-    // MODIFIED 4: Download a file
-    // ============================================================
-    const handleDownload = (file) => {
-
-        const fileURL = `${API_URL}/files/${file.id}`;
-
-        const link = document.createElement("a");
-
-        link.href = fileURL;
-        link.download = file.name;
-
-        document.body.appendChild(link);
-
-        link.click();
-
-        document.body.removeChild(link);
-    };
+    const videoFiles =
+        files.filter(
+            (file) =>
+                file.type &&
+                file.type.startsWith(
+                    "video/"
+                )
+        ).length;
 
 
     // ============================================================
-    // MODIFIED 5: Calculate statistics from actual files
+    // UI
     // ============================================================
-
-    const totalFiles = files.length;
-
-    const imageFiles = files.filter(
-        (file) => file.type && file.type.startsWith("image/")
-    ).length;
-
-    const videoFiles = files.filter(
-        (file) => file.type && file.type.startsWith("video/")
-    ).length;
-
 
     return (
-        <div className="decrypted-files-page">
 
-            {/* ====================================================
-                HEADER
-            ==================================================== */}
+        <div className="decrypted-files-page">
 
             <header className="top-header">
 
@@ -163,15 +423,14 @@ const DecryptedFiles = () => {
                         className="logo"
                     />
 
-                    <h2>DataShield</h2>
+                    <h2>
+                        DataShield
+                    </h2>
 
                 </div>
+
             </header>
 
-
-            {/* ====================================================
-                MAIN CONTENT
-            ==================================================== */}
 
             <main className="decrypted-files-container">
 
@@ -187,19 +446,19 @@ const DecryptedFiles = () => {
                 <div className="page-heading">
 
                     <div>
-                        <h1>Decrypted Files</h1>
+
+                        <h1>
+                            Decrypted Files
+                        </h1>
 
                         <p>
                             View your protected files
                         </p>
+
                     </div>
 
                 </div>
 
-
-                {/* =================================================
-                    MODIFIED 6: Statistics now use backend files
-                ================================================= */}
 
                 <div className="stats-container">
 
@@ -208,8 +467,15 @@ const DecryptedFiles = () => {
                         <FaFolder />
 
                         <div>
-                            <h3>{totalFiles}</h3>
-                            <p>Total Files</p>
+
+                            <h3>
+                                {totalFiles}
+                            </h3>
+
+                            <p>
+                                Total Files
+                            </p>
+
                         </div>
 
                     </div>
@@ -220,8 +486,15 @@ const DecryptedFiles = () => {
                         <FaImage />
 
                         <div>
-                            <h3>{imageFiles}</h3>
-                            <p>Images</p>
+
+                            <h3>
+                                {imageFiles}
+                            </h3>
+
+                            <p>
+                                Images
+                            </p>
+
                         </div>
 
                     </div>
@@ -232,8 +505,15 @@ const DecryptedFiles = () => {
                         <FaFileAlt />
 
                         <div>
-                            <h3>{videoFiles}</h3>
-                            <p>Videos</p>
+
+                            <h3>
+                                {videoFiles}
+                            </h3>
+
+                            <p>
+                                Videos
+                            </p>
+
                         </div>
 
                     </div>
@@ -241,71 +521,76 @@ const DecryptedFiles = () => {
                 </div>
 
 
-                {/* =================================================
-                    MODIFIED 7: Loading message
-                ================================================= */}
-
                 {loading && (
+
                     <div className="files-message">
-                        Loading files...
+
+                        Loading encrypted files
+                        and preparing decryption...
+
                     </div>
+
                 )}
 
-
-                {/* =================================================
-                    MODIFIED 8: Error message
-                ================================================= */}
 
                 {!loading && error && (
+
                     <div className="files-message">
+
                         {error}
+
                     </div>
+
                 )}
 
 
-                {/* =================================================
-                    MODIFIED 9: Display actual files from backend
-                ================================================= */}
-
-                {!loading && !error && (
+                {!loading &&
+                 !error && (
 
                     <div className="files-section">
 
-                        <h2>My Files</h2>
+                        <h2>
+                            My Files
+                        </h2>
 
 
                         {files.length === 0 ? (
 
                             <div className="files-message">
+
                                 No files found.
+
                             </div>
 
                         ) : (
 
                             <div className="files-list">
 
-                                {files.map((file) => (
+                                {files.map(
+                                    (file) => (
 
                                     <div
                                         className="file-row"
                                         key={file.id}
                                     >
 
-                                        {/* File icon */}
-
                                         <div className="file-icon">
 
                                             {file.type &&
-                                            file.type.startsWith("image/") ? (
+                                             file.type.startsWith(
+                                                "image/"
+                                             ) ? (
+
                                                 <FaImage />
+
                                             ) : (
+
                                                 <FaFileAlt />
+
                                             )}
 
                                         </div>
 
-
-                                        {/* File information */}
 
                                         <div className="file-info">
 
@@ -320,27 +605,33 @@ const DecryptedFiles = () => {
                                         </div>
 
 
-                                        {/* Actions */}
-
                                         <div className="file-actions">
 
                                             <button
                                                 onClick={() =>
-                                                    handleView(file)
+                                                    handleView(
+                                                        file
+                                                    )
                                                 }
                                                 title="View"
                                             >
+
                                                 <FaEye />
+
                                             </button>
 
 
                                             <button
                                                 onClick={() =>
-                                                    handleDownload(file)
+                                                    handleDownload(
+                                                        file
+                                                    )
                                                 }
                                                 title="Download"
                                             >
+
                                                 <FaDownload />
+
                                             </button>
 
                                         </div>

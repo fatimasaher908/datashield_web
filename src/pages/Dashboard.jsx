@@ -19,7 +19,7 @@ import ChangePin from "./ChangePin";
 
 
 function Dashboard() {
-
+   const [userId, setUserId] = useState("");
     const [rotationCount, setRotationCount] = useState(0);
     const [isRevoked, setIsRevoked] = useState(false);
 
@@ -96,6 +96,7 @@ const handleRestoreDevice = async () => {
     useEffect(() => {
 
         const user_id = localStorage.getItem("user_id");
+           setUserId(user_id || "");
 
         const fetchKeyStatus = async () => {
 
@@ -140,6 +141,11 @@ const handleRestoreDevice = async () => {
       {/* ================= HEADER ================= */}
 
       <header className="navbar">
+        
+
+          //
+
+
 
         <div className="logo">
 
@@ -160,9 +166,6 @@ const handleRestoreDevice = async () => {
         </div>
 
         <div className="navbar-right">
-
-       
-
           <div className="divider"></div>
 
   
