@@ -22,7 +22,7 @@ import {
 const API_URL = "https://localhost:8383";
 
 
-const DecryptedFiles = () => {
+const DecryptedFiles = ({pin}) => {
 
     const navigate = useNavigate();
     const loadStarted = useRef(false);
@@ -45,19 +45,6 @@ const DecryptedFiles = () => {
     const [dek, setDek] =
         useState(null);
 
-const cleanFileName = (fileName) => {
-    if (typeof fileName !== "string") {
-        return fileName;
-    }
-
-    // Only remove "_" when it comes immediately after a file extension
-    if (/^(.+)\.([^.]+)_$/.test(fileName)) {
-        return fileName.slice(0, -1);
-    }
-
-    return fileName;
-};
-
     // ============================================================
     // LOAD FILES + UNWRAP DEK
     // ============================================================
@@ -79,10 +66,6 @@ useEffect(() => {
             // ------------------------------------------------
             // Ask user for PIN ONCE
             // ------------------------------------------------
-
-            const pin = window.prompt(
-                "Enter your DataShield PIN to decrypt your files:"
-            );
 
             if (!pin) {
                 throw new Error(

@@ -5,6 +5,7 @@ import Login from "./pages/login";
 import Dashboard from "./pages/Dashboard";
 import ChangePin from "./pages/ChangePin";
 import DecryptedFiles from "./pages/DecryptedFiles";
+import ProtectedFiles from "./pages/protectedFiles";
 
 function App() {
   return (
@@ -14,7 +15,7 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/change-pin" element={<ChangePin />} />
-        <Route path="/files" element={<DecryptedFiles />} />
+        <Route path="/files" element={<ProtectedFiles />} />
       </Routes>
     </BrowserRouter>
   );

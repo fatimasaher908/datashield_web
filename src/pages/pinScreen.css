@@ -1,0 +1,465 @@
+
+.pin-page {
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(
+        135deg,
+        #210043,
+        #3c0a6d
+    );
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    overflow-y: auto;
+}
+
+
+/* =========================================================
+   PIN CARD
+========================================================= */
+
+.pin-card {
+    width: 100%;
+    max-width: 390px;
+
+    background: #241437;
+
+    border: 1px solid rgba(0, 216, 255, 0.25);
+    border-radius: 18px;
+
+    padding: 22px 26px;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.pin-logo {
+    display: flex;
+    justify-content: center;
+
+    margin-bottom: 8px;
+}
+
+.pin-logo img {
+    width: 75px;
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   ICON
+========================================================= */
+
+.pin-icon {
+    width: 42px;
+    height: 42px;
+
+    margin: 0 auto 8px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 216, 255, 0.1);
+
+    color: #00d8ff;
+
+    font-size: 21px;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.pin-card h1 {
+    margin: 4px 0 5px;
+
+    font-size: 23px;
+    font-weight: 600;
+
+    color: white;
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.pin-description {
+    margin: 0 auto 13px;
+
+    max-width: 310px;
+
+    color: #c8b8e8;
+
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   PIN DOTS
+========================================================= */
+
+.pin-dots {
+    display: flex;
+    justify-content: center;
+
+    gap: 11px;
+
+    margin: 8px 0 10px;
+}
+
+.pin-dot {
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    border: 2px solid #74658d;
+
+    box-sizing: border-box;
+
+    transition: 0.2s ease;
+}
+
+.pin-dot.filled {
+    background: #00d8ff;
+
+    border-color: #00d8ff;
+
+    box-shadow:
+        0 0 8px rgba(0, 216, 255, 0.5);
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.pin-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* =========================================================
+   PIN INPUT
+========================================================= */
+
+.pin-form input {
+    width: 100%;
+    height: 40px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #55416d;
+    border-radius: 8px;
+
+    background: #1b1028;
+
+    color: white;
+
+    text-align: center;
+
+    font-size: 16px;
+    letter-spacing: 5px;
+
+    outline: none;
+
+    padding: 0 12px;
+
+    transition: 0.2s ease;
+}
+
+.pin-form input:focus {
+    border-color: #00d8ff;
+
+    box-shadow:
+        0 0 0 2px rgba(0, 216, 255, 0.12);
+}
+
+.pin-form input::placeholder {
+    color: #817294;
+
+    letter-spacing: normal;
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.pin-error {
+    margin-top: 6px;
+
+    color: #ff5c72;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   UNLOCK BUTTON
+========================================================= */
+
+.pin-unlock-button {
+    width: 100%;
+    height: 40px;
+
+    margin-top: 9px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #283285;
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.pin-unlock-button:hover:not(:disabled) {
+    background: #35439e;
+}
+
+.pin-unlock-button:disabled {
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   NUMERIC KEYPAD
+========================================================= */
+
+.pin-keypad {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 7px;
+
+    margin-top: 12px;
+}
+
+.pin-keypad button {
+    height: 38px;
+
+    border: 1px solid #4d3a62;
+    border-radius: 8px;
+
+    background: #1d122b;
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: 0.15s ease;
+}
+
+.pin-keypad button:hover:not(:disabled) {
+    background: #283285;
+
+    border-color: #00d8ff;
+}
+
+.pin-keypad button:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+
+/* =========================================================
+   EMPTY KEYPAD BUTTON
+========================================================= */
+
+.pin-keypad .empty-key {
+    visibility: hidden;
+}
+
+
+/* =========================================================
+   BACKSPACE
+========================================================= */
+
+.pin-keypad .backspace-key {
+    color: #00d8ff;
+}
+
+
+/* =========================================================
+   SECURITY MESSAGE
+========================================================= */
+
+.pin-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 12px;
+
+    color: #9e8db3;
+
+    font-size: 11px;
+}
+
+.pin-security svg {
+    color: #00d8ff;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   BACK BUTTON
+========================================================= */
+
+.pin-back-button {
+    margin-top: 10px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    border: none;
+
+    background: transparent;
+
+    color: #c8b8e8;
+
+    font-size: 12px;
+
+    cursor: pointer;
+
+    padding: 4px 8px;
+}
+
+.pin-back-button:hover {
+    color: #00d8ff;
+}
+
+
+/* =========================================================
+   SMALL SCREENS
+========================================================= */
+
+@media (max-height: 700px) {
+
+    .pin-page {
+        align-items: flex-start;
+
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .pin-card {
+        padding: 15px 22px;
+    }
+
+    .pin-logo img {
+        width: 60px;
+    }
+
+    .pin-icon {
+        width: 34px;
+        height: 34px;
+
+        font-size: 17px;
+    }
+
+    .pin-card h1 {
+        font-size: 20px;
+    }
+
+    .pin-description {
+        margin-bottom: 8px;
+    }
+
+    .pin-keypad {
+        margin-top: 8px;
+    }
+
+    .pin-keypad button {
+        height: 34px;
+    }
+
+    .pin-security {
+        margin-top: 8px;
+    }
+
+    .pin-back-button {
+        margin-top: 6px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL SCREENS
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .pin-page {
+        padding: 10px;
+    }
+
+    .pin-card {
+        padding: 16px 18px;
+    }
+
+    .pin-logo img {
+        width: 58px;
+    }
+
+    .pin-keypad {
+        gap: 5px;
+    }
+
+    .pin-keypad button {
+        height: 34px;
+    }
+}
