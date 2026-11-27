@@ -201,7 +201,7 @@ export async function getDEK({ userId, pin, apiUrl }) {
         throw new Error("PIN is missing");
     }
 
-    const url = `${apiUrl}/key/${encodeURIComponent(userId)}`;
+    const url = `${apiUrl}/key/web/${encodeURIComponent(userId)}`;
 
     // ----------------------------------------------------------
     // Request wrapped DEK

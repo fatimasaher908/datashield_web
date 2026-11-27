@@ -235,7 +235,7 @@ const handleRestoreDevice = async () => {
           <h2>Change PIN</h2>
 
           <p>
-            Update your 6-digit application PIN securely through the server.
+            Update your 4-digit application PIN securely through the server.
           </p>
 
         </div>
